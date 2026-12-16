@@ -1,3 +1,4 @@
-Extraction: chart's inline script holds per-point base64 PNG images of the exact digits (tooltip shows them).
-Steps: 1) ga6 open (chart URL from exam page) 2) regex label+image from inline_script_0.js, decode base64 PNGs
-3) upscale/montage the PNGs and read digits 4) write report.json with assignment and values.
+Chart is a canvas; exact values are PNG digit images embedded as base64 in the inline script (points[].image).
+Steps: 1) ga6 open (chart URL: "<your chart URL from the exam page>"), 2) regex label+base64 from inline_script_0.js,
+3) decode PNGs with Python PIL, upscale 3x nearest-neighbour into a montage, 4) read digits visually,
+5) write report.json with assignment ID and D01..D12 integer values.
